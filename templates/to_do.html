@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            background: #ffe6e6;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>To-Do Page </h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form action="/submittodoitem" method="POST">
+
+        <label>Item Name</label>
+        <input  type="text"  name="itemname" value="{{ itemName  or '' }}"  placeholder="Enter your item name"  required  >
+
+        <label>Item Description</label>
+        <input type="text" name="description"  value="{{ itemDescription  or '' }}" placeholder="Enter your item Description"  required >
+
+        <button type="submit">Submit Data</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
